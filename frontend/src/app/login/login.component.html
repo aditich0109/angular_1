@@ -1,0 +1,46 @@
+
+<div class="login-page">
+  <div class="bg-decor">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+
+  <div class="login-card" role="main">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="brand">
+        <div class="logo">A</div>
+        <h1>MyApp</h1>
+      </div>
+
+      <div class="theme-toggle" style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:0.85rem;color:var(--text-dark);">Dark</span>
+        <label class="switch" role="switch" [attr.aria-checked]="darkMode" (click)="toggleTheme()">
+          <span class="knob" [class.on]="darkMode"></span>
+        </label>
+      </div>
+    </div>
+
+    <form (ngSubmit)="onLogin()" class="login-form" aria-label="login form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" [(ngModel)]="username" name="username" required autocomplete="username" />
+      </div>
+
+      <div class="field password-field">
+        <label for="password">Password</label>
+        <div class="input-with-icon">
+          <input id="password" [type]="passwordVisible ? 'text' : 'password'" [(ngModel)]="password" name="password" required autocomplete="current-password" />
+          <button type="button" class="eye-btn" *ngIf="passwordHasText()" (click)="togglePasswordVisibility()" aria-label="Toggle password visibility">
+            <span class="eye" [class.open]="passwordVisible">&#128065;</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Sign In</button>
+
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,74 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root{
+  --bg-gradient-start: #e6f7ff;
+  --bg-gradient-end: #f7fffb;
+  --accent-1: #60a5fa; /* sky blue */
+  --accent-2: #2dd4bf; /* teal */
+  --card-bg: rgba(255,255,255,0.95);
+  --text-dark: #06202b;
+  --text-muted: rgba(6,32,43,0.35);
+}
+
+/* Dark theme overrides - applied when documentElement has .dark */
+.dark{
+  --bg-gradient-start: #071026;
+  --bg-gradient-end: #00111b;
+  --accent-1: #3b82f6; /* brighter blue for dark */
+  --accent-2: #10b981; /* green */
+  --card-bg: rgba(6,8,12,0.9);
+  --text-dark: #e6eef6;
+  --text-muted: rgba(230,238,246,0.7);
+}
+
+html,body,#root,app-root {
+  height:100%;
+}
+
+body {
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-dark);
+}
+
+/* top bar shared */
+.app-topbar {
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  padding: 0.6rem 1rem; box-sizing:border-box;
+  background: transparent;
+}
+.app-topbar .brand { display:flex; align-items:center; gap:8px; }
+.app-topbar .brand .logo { width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,var(--accent-2),var(--accent-1)); color:white; display:flex;align-items:center;justify-content:center;font-weight:700 }
+.app-topbar .actions { display:flex; gap:8px; align-items:center }
+.user-info { font-size:0.9rem; color: rgba(6,32,43,0.7); margin-right:6px }
+.logout-btn { background: transparent; border: 1px solid rgba(6,32,43,0.06); padding:6px 10px; border-radius:8px; cursor:pointer; font-weight:600; }
+.logout-btn:hover { background: rgba(96,165,250,0.08); }
+
+/* shared page container */
+.page-wrap { max-width:1100px; margin: 1.2rem auto; padding: 1rem; box-sizing:border-box; }
+
+/* simple utility */
+.role-nav { display:flex; gap:8px; margin-bottom:12px }
+.role-nav button { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; background:transparent }
+.role-nav button.active{ background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#042027; font-weight:700 }
+
+/* Global readibility and theme-synced elements */
+.card, .admin-dashboard, .user-dashboard, .viewer-dashboard, .page-wrap { color: var(--text-dark); }
+.app-topbar .actions .user-info { color: var(--text-dark); }
+.logout-btn { color: var(--text-dark); border-color: rgba(6,32,43,0.06); }
+.logout-btn:hover { background: rgba(96,165,250,0.06); }
+
+/* Ensure table text readable */
+.inv-table th, .inv-table td, .txn-table td, .txn-table th { color: var(--text-dark); }
+
+/* Global theme switch (used in headers) */
+.switch { width: 44px; height: 24px; background: rgba(0,0,0,0.12); border-radius: 999px; display:inline-block; position:relative; cursor:pointer; transition: background .18s ease; }
+.switch .knob { position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background: white; box-shadow:0 2px 6px rgba(2,6,23,0.2); transition: left .18s ease, background .18s ease; }
+.switch[aria-checked="true"] { background: var(--accent-2); }
+.switch .knob.on { left:23px; }
+
+/* Make sure inputs inside cards remain legible in dark mode */
+.card input, .card textarea, .login-card input, .login-card textarea { color: #000000; }
+
+

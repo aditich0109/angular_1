@@ -1,0 +1,129 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+}
+
+.bg-decor .circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.55;
+  transform: translateZ(0);
+}
+.bg-decor .c1 { width: 280px; height: 280px; left: -80px; top: -60px; background: #d7f6ff; }
+.bg-decor .c2 { width: 220px; height: 220px; right: -60px; top: -40px; background: #e6fff4; }
+.bg-decor .c3 { width: 360px; height: 360px; left: 50%; bottom: -160px; background: #dff7e9; transform: translateX(-30%); }
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.2rem;
+  border-radius: 12px;
+  background: var(--card-bg);
+  box-shadow: 0 8px 30px rgba(9, 30, 66, 0.08);
+  color: var(--text-dark);
+  z-index: 2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+.brand .logo {
+  width: 48px; height: 48px; border-radius: 8px;
+  background: linear-gradient(135deg,#4fd1c5,#60a5fa);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:20px;
+}
+.brand h1 { font-size: 1.25rem; margin:0; font-weight:700; color: var(--text-dark); }
+
+.login-form .field { margin-bottom: 14px; }
+.login-form label { display:block; font-size:0.85rem; margin-bottom:6px; color: var(--text-dark); }
+.login-form input {
+  width:100%; padding:10px 12px; border-radius:10px; border: 1px solid rgba(10, 31, 45, 0.06);
+  background: #ffffff; color: #000000; outline: none; font-size:14px;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+}
+.login-form input::placeholder { color: var(--text-muted); }
+.login-form input:focus { box-shadow: 0 8px 20px rgba(99, 146, 255, 0.08); border-color: rgba(96,165,250,0.5); }
+
+.btn {
+  width:100%; padding:12px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:700;
+  background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-2) 100%);
+  color: var(--text-dark); transition: transform .08s ease, box-shadow .12s ease;
+  box-shadow: 0 6px 18px rgba(99, 146, 255, 0.12);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(45, 212, 191, 0.12); }
+
+.error { color: #d23b3b; margin-top:10px; font-weight:600; }
+.hint { margin-top:12px; font-size:0.82rem; color: rgba(6,32,43,0.8); }
+
+@media (max-width: 480px) {
+  .login-card { padding: 1.4rem; border-radius: 10px; }
+  .brand h1 { font-size: 1rem; }
+}
+
+/* Toggle switch */
+.switch {
+  width: 44px; height: 24px; background: rgba(0,0,0,0.12); border-radius: 999px; display:inline-block; position:relative; cursor:pointer; transition: background .18s ease;
+}
+.switch .knob { position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background: white; box-shadow:0 2px 6px rgba(2,6,23,0.2); transition: left .18s ease, background .18s ease; }
+.switch[aria-checked="true"] { background: var(--accent-2); }
+.switch .knob.on { left:23px; }
+
+/* Dark-mode adjustments for placeholders and hints */
+.dark .hint { color: rgba(230,238,246,0.9); }
+.dark .error { color: #ff7b7b; }
+
+/* Password input with eye icon */
+.input-with-icon { position: relative; }
+.input-with-icon input { display: block; width: 100%; padding-right: 36px; box-sizing: border-box; }
+.eye-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: none; background: transparent; padding: 2px 4px; cursor: pointer; display:flex; align-items:center; justify-content:center;
+}
+.eye { font-size: 16px; color: rgba(6,32,43,0.6); line-height:1; }
+.eye.open { color: rgba(6,32,43,0.95); }
+
+/* Ensure eye is visible in dark mode as well */
+.dark .eye { color: rgba(230,238,246,0.85); }
+.dark .eye.open { color: #ffffff; }
+
+/* Hide native browser password reveal/clear icons so only our custom eye shows */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none !important;
+}
+input[type="password"]::-webkit-textfield-decoration-button,
+input[type="password"]::-webkit-textfield-decoration-container,
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  display: none !important;
+}
+
+/* Make username, password input and sign-in button visually identical in width/height */
+.login-form input,
+.input-with-icon input,
+.login-form .btn {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.login-form .btn {
+  display: inline-block;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: 10px;
+}

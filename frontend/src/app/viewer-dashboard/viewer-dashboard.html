@@ -1,0 +1,138 @@
+<div class="page-wrap">
+  <header class="app-topbar">
+    <div class="brand"><div class="logo">V</div><div><strong>MyApp - Viewer</strong></div></div>
+    <div class="actions">
+      <div class="theme-toggle" style="display:flex; align-items:center; gap:8px; margin-right:8px">
+        <span style="font-size:0.85rem;color:var(--text-dark);">Dark</span>
+        <label class="switch" role="switch" [attr.aria-checked]="darkMode" (click)="toggleTheme()">
+          <span class="knob" [class.on]="darkMode"></span>
+        </label>
+      </div>
+      <span class="user-info">{{ username }}</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="viewer-dashboard">
+    <h2>Viewer Dashboard</h2>
+
+    <!-- Filter Section -->
+    <section>
+      <h3>Filter by Status</h3>
+      <div class="filter-group">
+        <select [(ngModel)]="statusFilter" (change)="filterByStatus()" name="statusFilter" class="filter-select">
+          <option value="">All Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="Maintenance">Maintenance</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Inventory List Section -->
+    <section>
+      <h3>Inventory List ({{ filteredInventory.length }} items)</h3>
+      <table class="inv-table" *ngIf="filteredInventory.length > 0; else noInventory">
+        <thead>
+          <tr><th>Server ID</th><th>Server Name</th><th>OS Version</th><th>Status</th><th>Creation Date</th><th style="text-align:right">Action</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredInventory">
+            <td>{{ item.serverId }}</td>
+            <td>{{ item.serverName }}</td>
+            <td>{{ item.osVersion }}</td>
+            <td><span [ngClass]="'status-' + item.status.toLowerCase()">{{ item.status }}</span></td>
+            <td>{{ item.creationDate }}</td>
+            <td style="text-align:right">
+              <button class="btn small" (click)="viewInventoryDetails(item.id)">View Details</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noInventory>
+        <div class="empty">No inventory items found.</div>
+      </ng-template>
+    </section>
+
+    <!-- Details Modal -->
+    <div *ngIf="showDetails && selectedInventoryDetails" class="details-modal">
+      <div class="modal-overlay" (click)="closeDetails()"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Server Details - {{ selectedInventoryDetails.serverName }}</h3>
+          <button class="close-btn" (click)="closeDetails()">×</button>
+        </div>
+        <div class="modal-body">
+          
+          <!-- Inventory Details -->
+          <div class="details-section">
+            <h4>Server Information</h4>
+            <div class="detail-row">
+              <span class="detail-label">Server ID:</span>
+              <span class="detail-value">{{ selectedInventoryDetails.serverId }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Server Name:</span>
+              <span class="detail-value">{{ selectedInventoryDetails.serverName }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">OS Version:</span>
+              <span class="detail-value">{{ selectedInventoryDetails.osVersion }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Status:</span>
+              <span class="detail-value"><span [ngClass]="'status-' + selectedInventoryDetails.status.toLowerCase()">{{ selectedInventoryDetails.status }}</span></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Creation Date:</span>
+              <span class="detail-value">{{ selectedInventoryDetails.creationDate }}</span>
+            </div>
+          </div>
+
+          <!-- Related Transactions -->
+          <div class="details-section">
+            <h4>Related Transactions</h4>
+            <table class="txn-table" *ngIf="getTransactionsByServerId(selectedInventoryDetails.serverId).length > 0; else noTransactions">
+              <thead>
+                <tr><th>ID</th><th>Server ID</th><th>Patch Details</th><th>Patching Date</th></tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let txn of getTransactionsByServerId(selectedInventoryDetails.serverId)">
+                  <td>{{ txn.id }}</td>
+                  <td>{{ txn.serverId }}</td>
+                  <td>{{ txn.patchdetails }}</td>
+                  <td>{{ txn.patchingDate }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <ng-template #noTransactions>
+              <div class="empty-small">No transactions for this server.</div>
+            </ng-template>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- All Transactions Section -->
+    <section>
+      <h3>All Transactions ({{ transactions.length }} records)</h3>
+      <table class="inv-table" *ngIf="transactions.length > 0; else noAllTransactions">
+        <thead>
+          <tr><th>ID</th><th>Server ID</th><th>Patch Details</th><th>Patching Date</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let txn of transactions">
+            <td>{{ txn.id }}</td>
+            <td>{{ txn.serverId }}</td>
+            <td>{{ txn.patchdetails }}</td>
+            <td>{{ txn.patchingDate }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noAllTransactions>
+        <div class="empty">No transactions found.</div>
+      </ng-template>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="page-wrap">
+  <header class="app-topbar">
+    <div class="brand"><div class="logo">U</div><div><strong>MyApp - User</strong></div></div>
+    <div class="actions">
+      <div class="theme-toggle" style="display:flex; align-items:center; gap:8px; margin-right:8px">
+        <span style="font-size:0.85rem;color:var(--text-dark);">Dark</span>
+        <label class="switch" role="switch" [attr.aria-checked]="darkMode" (click)="toggleTheme()">
+          <span class="knob" [class.on]="darkMode"></span>
+        </label>
+      </div>
+      <span class="user-info">{{ username }}</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="user-dashboard">
+    <h2>User Dashboard</h2>
+
+    <!-- Inventory Section -->
+    <section>
+      <h3>Available Inventory</h3>
+      <table class="inv-table" *ngIf="inventory.length > 0; else noInventory">
+        <thead>
+          <tr><th>Server ID</th><th>Server Name</th><th>OS Version</th><th>Status</th><th>Creation Date</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of inventory">
+            <td>{{ item.serverId }}</td>
+            <td>{{ item.serverName }}</td>
+            <td>{{ item.osVersion }}</td>
+            <td><span [ngClass]="'status-' + item.status.toLowerCase()">{{ item.status }}</span></td>
+            <td>{{ item.creationDate }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noInventory>
+        <div class="empty">No inventory items found.</div>
+      </ng-template>
+    </section>
+
+    <!-- Create Transaction Section -->
+    <section>
+      <h3>Create Transaction Record</h3>
+      
+      <div *ngIf="!showTransactionForm" style="margin-bottom:12px">
+        <button class="btn" (click)="toggleTransactionForm()">New Transaction</button>
+      </div>
+
+      <div *ngIf="showTransactionForm" class="form-card">
+        <h4>New Transaction</h4>
+        <div class="field">
+          <label for="serverId">Select Server</label>
+          <select id="serverId" [(ngModel)]="selectedServerId" name="serverId">
+            <option value="">-- Choose a Server --</option>
+            <option *ngFor="let item of inventory" [value]="item.serverId">
+              {{ item.serverId }} - {{ item.serverName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="patchdetails">Patch Details</label>
+          <textarea id="patchdetails" [(ngModel)]="newTransaction.patchdetails" name="patchdetails" placeholder="Enter patch details and information" rows="3"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="patchingDate">Patching Date</label>
+          <input id="patchingDate" type="date" [(ngModel)]="newTransaction.patchingDate" name="patchingDate" />
+        </div>
+
+        <button class="btn" (click)="createTransaction()">Create Transaction</button>
+        <button class="logout-btn" (click)="toggleTransactionForm()">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Transactions List Section -->
+    <section>
+      <h3>Transaction Records</h3>
+      <table class="inv-table" *ngIf="transactions.length > 0; else noTransactions">
+        <thead>
+          <tr><th>ID</th><th>Server ID</th><th>Patch Details</th><th>Patching Date</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let txn of transactions">
+            <td>{{ txn.id }}</td>
+            <td>{{ txn.serverId }}</td>
+            <td>{{ txn.patchdetails }}</td>
+            <td>{{ txn.patchingDate }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noTransactions>
+        <div class="empty">No transactions found.</div>
+      </ng-template>
+    </section>
+  </div>
+</div>

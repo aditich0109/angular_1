@@ -1,0 +1,53 @@
+<div class="page-wrap">
+  <header class="app-topbar">
+    <div class="brand"><div class="logo">A</div><div><strong>MyApp - Admin</strong></div></div>
+    <div class="actions">
+      <div class="theme-toggle" style="display:flex; align-items:center; gap:8px; margin-right:8px">
+        <span style="font-size:0.85rem;color:var(--text-dark);">Dark</span>
+        <label class="switch" role="switch" [attr.aria-checked]="darkMode" (click)="toggleTheme()">
+          <span class="knob" [class.on]="darkMode"></span>
+        </label>
+      </div>
+      <span class="user-info">{{ username }}</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="admin-dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <section>
+      <h3>Inventory Management</h3>
+
+      <table class="inv-table" *ngIf="inventory.length > 0; else emptyState">
+        <thead>
+          <tr><th>Server ID</th><th>Server Name</th><th>OS Version</th><th>Status</th><th>Creation Date</th><th style="text-align:right">Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let it of inventory">
+            <td>{{ it.serverId }}</td>
+            <td>{{ it.serverName }}</td>
+            <td>{{ it.osVersion }}</td>
+            <td>{{ it.status }}</td>
+            <td>{{ it.creationDate }}</td>
+            <td style="text-align:right">
+              <button class="btn small" (click)="navigateToEdit(it.id)">Update</button>
+              <button class="logout-btn small" (click)="navigateToDelete(it.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #emptyState>
+        <div class="empty">No inventory items found.</div>
+      </ng-template>
+
+      <div style="margin-top:12px">
+        <button class="btn" (click)="navigateToAdd()">Add New Inventory</button>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+
