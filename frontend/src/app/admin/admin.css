@@ -31,4 +31,5 @@
 .btn.small{ padding:6px 8px; font-size:0.85rem; border-radius:6px }
 .logout-btn.small{ padding:6px 8px; font-size:0.85rem; border-radius:6px }
 .empty { padding:12px; color: rgba(6,32,43,0.6); }
+.dark .empty { color: rgba(230,238,246,0.9); }
 

@@ -22,6 +22,69 @@ section { margin-bottom: 2rem }
   box-shadow: 0 0 0 3px rgba(45,212,191,0.1);
 }
 
+/* Filter Dropdown */
+.filter-dropdown {
+  position: relative;
+}
+.filter-btn {
+  padding: 8px 16px; border: 1px solid rgba(45,212,191,0.3);
+  border-radius: 6px; background: var(--card-bg);
+  color: var(--text-dark); cursor: pointer; font-weight: 600;
+  font-size: 0.9rem; transition: all 0.2s ease;
+  display: flex; align-items: center; gap: 8px;
+}
+.filter-btn:hover {
+  background: rgba(45,212,191,0.1);
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+}
+.filter-arrow {
+  font-size: 0.7rem; transition: transform 0.2s ease;
+}
+.filter-dropdown.open .filter-arrow {
+  transform: rotate(180deg);
+}
+.dark .filter-btn {
+  border-color: rgba(255,255,255,0.2);
+}
+.dark .filter-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.filter-menu {
+  position: absolute; top: calc(100% + 4px); right: 0;
+  background: var(--card-bg); border: 1px solid rgba(45,212,191,0.3);
+  border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  min-width: 150px; z-index: 100; overflow: hidden;
+}
+.dark .filter-menu {
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.filter-menu-item {
+  display: block; width: 100%; padding: 10px 16px;
+  border: none; background: transparent;
+  color: var(--text-dark); cursor: pointer; font-weight: 500;
+  font-size: 0.9rem; text-align: left; transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.filter-menu-item:last-child {
+  border-bottom: none;
+}
+.filter-menu-item:hover {
+  background: rgba(45,212,191,0.1);
+}
+.filter-menu-item.active {
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: white; font-weight: 600;
+}
+.dark .filter-menu-item {
+  border-bottom-color: rgba(255,255,255,0.1);
+}
+.dark .filter-menu-item:hover {
+  background: rgba(255,255,255,0.1);
+}
+
 /* Table Styles */
 .inv-table {
   width: 100%; border-collapse: collapse;
@@ -164,5 +227,49 @@ section { margin-bottom: 2rem }
   padding: 2rem; text-align: center;
   color: rgba(0,0,0,0.5); background: #f9fafb;
   border-radius: 8px; font-style: italic;
+}
+
+/* Graphs Button */
+.graphs-btn {
+  padding: 8px 16px; border: 1px solid rgba(45,212,191,0.3);
+  border-radius: 6px; background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  color: white; cursor: pointer; font-weight: 600;
+  font-size: 0.9rem; transition: all 0.2s ease;
+  display: flex; align-items: center; gap: 6px;
+}
+.graphs-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(45,212,191,0.3);
+}
+
+/* Graphs Modal */
+.graphs-modal-content {
+  max-width: 1000px; width: 95%;
+  max-height: 90vh;
+}
+.graphs-body {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem; padding: 2rem;
+}
+.graph-container {
+  background: var(--card-bg); padding: 1.5rem;
+  border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex; flex-direction: column; align-items: center;
+}
+.graph-container h4 {
+  margin: 0 0 1rem 0; color: var(--text-dark);
+  font-size: 1.1rem; text-align: center;
+}
+.graph-container canvas {
+  max-width: 100%; height: auto;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .graphs-body {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
 }
 

@@ -77,9 +77,19 @@ export class UserDashboard implements OnInit {
     };
   }
 
-  createTransaction() {
-    if (!this.selectedServerId || !this.newTransaction.patchdetails) {
-      alert('Please fill all fields');
+  createTransaction(form?: any) {
+    // If form is provided, check validity
+    if (form && form.invalid) {
+      // Mark all fields as touched to show validation errors
+      Object.keys(form.controls).forEach(key => {
+        form.controls[key].markAsTouched();
+      });
+      return;
+    }
+
+    // Fallback validation (if form is not provided)
+    if (!this.selectedServerId || !this.newTransaction.patchdetails || !this.newTransaction.patchingDate) {
+      alert('Please fill all required fields');
       return;
     }
 

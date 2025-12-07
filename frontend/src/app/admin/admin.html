@@ -29,7 +29,7 @@
             <td>{{ it.serverName }}</td>
             <td>{{ it.osVersion }}</td>
             <td>{{ it.status }}</td>
-            <td>{{ it.creationDate }}</td>
+            <td>{{ formatDate(it.creationDate) }}</td>
             <td style="text-align:right">
               <button class="btn small" (click)="navigateToEdit(it.id)">Update</button>
               <button class="logout-btn small" (click)="navigateToDelete(it.id)">Delete</button>

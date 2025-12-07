@@ -33,8 +33,32 @@ export class LoginComponent implements OnInit {
     this.applyTheme();
   }
 
-  onLogin() {
-    const user = this.users.find(u => u.username === this.username && u.password === this.password);
+  onLogin(form: any) {
+    // Check if form is valid before proceeding
+    if (form.invalid) {
+      // Mark all fields as touched to show validation errors
+      Object.keys(form.controls).forEach(key => {
+        form.controls[key].markAsTouched();
+      });
+      return;
+    }
+
+    // Trim whitespace from inputs
+    const trimmedUsername = this.username.trim();
+    const trimmedPassword = this.password.trim();
+
+    // Additional validation
+    if (!trimmedUsername || trimmedUsername.length < 3) {
+      this.errorMessage = 'Please enter a valid username';
+      return;
+    }
+
+    if (!trimmedPassword || trimmedPassword.length < 6) {
+      this.errorMessage = 'Please enter a valid password';
+      return;
+    }
+
+    const user = this.users.find(u => u.username === trimmedUsername && u.password === trimmedPassword);
     if (user) {
       this.errorMessage = '';
       // Store user role in sessionStorage

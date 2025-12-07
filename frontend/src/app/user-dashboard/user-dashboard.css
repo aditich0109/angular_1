@@ -73,6 +73,49 @@ section { margin-bottom: 2rem }
   outline: none; border-color: var(--accent-1);
   box-shadow: 0 0 0 3px rgba(96,165,250,0.1);
 }
+.field input.invalid,
+.field select.invalid,
+.field textarea.invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+.field input.invalid:focus,
+.field select.invalid:focus,
+.field textarea.invalid:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* Required field indicator */
+.required {
+  color: #ef4444;
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+/* Error messages */
+.error-message {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 1rem;
+}
+.form-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.form-actions .btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
 
 /* Buttons */
 .btn {

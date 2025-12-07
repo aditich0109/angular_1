@@ -48,28 +48,62 @@
 
       <div *ngIf="showTransactionForm" class="form-card">
         <h4>New Transaction</h4>
-        <div class="field">
-          <label for="serverId">Select Server</label>
-          <select id="serverId" [(ngModel)]="selectedServerId" name="serverId">
-            <option value="">-- Choose a Server --</option>
-            <option *ngFor="let item of inventory" [value]="item.serverId">
-              {{ item.serverId }} - {{ item.serverName }}
-            </option>
-          </select>
-        </div>
+        <form #transactionForm="ngForm" (ngSubmit)="createTransaction(transactionForm)">
+          <div class="field">
+            <label for="serverId">Select Server <span class="required">*</span></label>
+            <select 
+              id="serverId" 
+              [(ngModel)]="selectedServerId" 
+              name="serverId"
+              #serverIdField="ngModel"
+              required
+              [class.invalid]="serverIdField.invalid && serverIdField.touched">
+              <option value="">-- Choose a Server --</option>
+              <option *ngFor="let item of inventory" [value]="item.serverId">
+                {{ item.serverId }} - {{ item.serverName }}
+              </option>
+            </select>
+            <div class="error-message" *ngIf="serverIdField.invalid && serverIdField.touched">
+              Server selection is required
+            </div>
+          </div>
 
-        <div class="field">
-          <label for="patchdetails">Patch Details</label>
-          <textarea id="patchdetails" [(ngModel)]="newTransaction.patchdetails" name="patchdetails" placeholder="Enter patch details and information" rows="3"></textarea>
-        </div>
+          <div class="field">
+            <label for="patchdetails">Patch Details <span class="required">*</span></label>
+            <textarea 
+              id="patchdetails" 
+              [(ngModel)]="newTransaction.patchdetails" 
+              name="patchdetails" 
+              placeholder="Enter patch details and information" 
+              rows="3"
+              #patchDetailsField="ngModel"
+              required
+              [class.invalid]="patchDetailsField.invalid && patchDetailsField.touched"></textarea>
+            <div class="error-message" *ngIf="patchDetailsField.invalid && patchDetailsField.touched">
+              Patch details are required
+            </div>
+          </div>
 
-        <div class="field">
-          <label for="patchingDate">Patching Date</label>
-          <input id="patchingDate" type="date" [(ngModel)]="newTransaction.patchingDate" name="patchingDate" />
-        </div>
+          <div class="field">
+            <label for="patchingDate">Patching Date <span class="required">*</span></label>
+            <input 
+              id="patchingDate" 
+              type="date" 
+              [(ngModel)]="newTransaction.patchingDate" 
+              name="patchingDate"
+              #patchingDateField="ngModel"
+              required
+              [class.invalid]="patchingDateField.invalid && patchingDateField.touched" />
+            <div class="error-message" *ngIf="patchingDateField.invalid && patchingDateField.touched">
+              Patching date is required
+            </div>
+          </div>
 
-        <button class="btn" (click)="createTransaction()">Create Transaction</button>
-        <button class="logout-btn" (click)="toggleTransactionForm()">Cancel</button>
+          <div class="form-actions">
+            <button type="submit" class="btn" [disabled]="transactionForm.invalid">Create Transaction</button>
+            <button type="button" class="logout-btn" (click)="toggleTransactionForm()">Cancel</button>
+          </div>
+        </form>
       </div>
     </section>
 

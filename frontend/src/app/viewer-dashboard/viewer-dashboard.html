@@ -1,4 +1,4 @@
-<div class="page-wrap">
+<div class="page-wrap" (click)="closeFilterMenu()">
   <header class="app-topbar">
     <div class="brand"><div class="logo">V</div><div><strong>MyApp - Viewer</strong></div></div>
     <div class="actions">
@@ -16,22 +16,55 @@
   <div class="viewer-dashboard">
     <h2>Viewer Dashboard</h2>
 
-    <!-- Filter Section -->
-    <section>
-      <h3>Filter by Status</h3>
-      <div class="filter-group">
-        <select [(ngModel)]="statusFilter" (change)="filterByStatus()" name="statusFilter" class="filter-select">
-          <option value="">All Status</option>
-          <option value="Active">Active</option>
-          <option value="Inactive">Inactive</option>
-          <option value="Maintenance">Maintenance</option>
-        </select>
-      </div>
-    </section>
-
     <!-- Inventory List Section -->
     <section>
-      <h3>Inventory List ({{ filteredInventory.length }} items)</h3>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+        <h3 style="margin: 0;">Inventory List ({{ filteredInventory.length }} items)</h3>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="graphs-btn" (click)="openGraphsModal()">
+            📊 View Graphs
+          </button>
+          <div class="filter-dropdown" [class.open]="showFilterMenu">
+          <button 
+            class="filter-btn" 
+            (click)="toggleFilterMenu($event)"
+          >
+            Filter: {{ getFilterLabel() }}
+            <span class="filter-arrow">▼</span>
+          </button>
+          <div class="filter-menu" *ngIf="showFilterMenu" (click)="$event.stopPropagation()">
+            <button 
+              class="filter-menu-item" 
+              [class.active]="statusFilter === ''"
+              (click)="filterByStatus('', $event)"
+            >
+              All
+            </button>
+            <button 
+              class="filter-menu-item" 
+              [class.active]="statusFilter === 'Active'"
+              (click)="filterByStatus('Active', $event)"
+            >
+              Active
+            </button>
+            <button 
+              class="filter-menu-item" 
+              [class.active]="statusFilter === 'Inactive'"
+              (click)="filterByStatus('Inactive', $event)"
+            >
+              Inactive
+            </button>
+            <button 
+              class="filter-menu-item" 
+              [class.active]="statusFilter === 'Maintenance'"
+              (click)="filterByStatus('Maintenance', $event)"
+            >
+              Maintenance
+            </button>
+          </div>
+          </div>
+        </div>
+      </div>
       <table class="inv-table" *ngIf="filteredInventory.length > 0; else noInventory">
         <thead>
           <tr><th>Server ID</th><th>Server Name</th><th>OS Version</th><th>Status</th><th>Creation Date</th><th style="text-align:right">Action</th></tr>
@@ -42,7 +75,7 @@
             <td>{{ item.serverName }}</td>
             <td>{{ item.osVersion }}</td>
             <td><span [ngClass]="'status-' + item.status.toLowerCase()">{{ item.status }}</span></td>
-            <td>{{ item.creationDate }}</td>
+            <td>{{ formatDate(item.creationDate) }}</td>
             <td style="text-align:right">
               <button class="btn small" (click)="viewInventoryDetails(item.id)">View Details</button>
             </td>
@@ -85,7 +118,7 @@
             </div>
             <div class="detail-row">
               <span class="detail-label">Creation Date:</span>
-              <span class="detail-value">{{ selectedInventoryDetails.creationDate }}</span>
+              <span class="detail-value">{{ formatDate(selectedInventoryDetails.creationDate) }}</span>
             </div>
           </div>
 
@@ -114,25 +147,30 @@
       </div>
     </div>
 
-    <!-- All Transactions Section -->
-    <section>
-      <h3>All Transactions ({{ transactions.length }} records)</h3>
-      <table class="inv-table" *ngIf="transactions.length > 0; else noAllTransactions">
-        <thead>
-          <tr><th>ID</th><th>Server ID</th><th>Patch Details</th><th>Patching Date</th></tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let txn of transactions">
-            <td>{{ txn.id }}</td>
-            <td>{{ txn.serverId }}</td>
-            <td>{{ txn.patchdetails }}</td>
-            <td>{{ txn.patchingDate }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <ng-template #noAllTransactions>
-        <div class="empty">No transactions found.</div>
-      </ng-template>
-    </section>
+    <!-- Graphs Modal -->
+    <div *ngIf="showGraphsModal" class="graphs-modal">
+      <div class="modal-overlay" (click)="closeGraphsModal()"></div>
+      <div class="modal-content graphs-modal-content">
+        <div class="modal-header">
+          <h3>Analytics & Graphs</h3>
+          <button class="close-btn" (click)="closeGraphsModal()">×</button>
+        </div>
+        <div class="modal-body graphs-body">
+          
+          <!-- Status Distribution Pie Chart -->
+          <div class="graph-container">
+            <h4>Status Distribution</h4>
+            <canvas #statusPieChart id="statusPieChart" width="300" height="300"></canvas>
+          </div>
+
+          <!-- Status Comparison Bar Chart -->
+          <div class="graph-container">
+            <h4>Status Comparison</h4>
+            <canvas #statusBarChart id="statusBarChart" width="400" height="250"></canvas>
+          </div>
+
+        </div>
+      </div>
+    </div>
   </div>
 </div>

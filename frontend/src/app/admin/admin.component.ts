@@ -43,6 +43,16 @@ export class AdminComponent {
     const raw = localStorage.getItem('inventory');
     this.inventory = raw ? JSON.parse(raw) : [];
   }
+  
+  // Format date from yyyy-mm-dd to dd-mm-yyyy for display
+  formatDate(dateStr: string): string {
+    if (!dateStr) return '';
+    const parts = dateStr.split('-');
+    if (parts.length === 3) {
+      return `${parts[2]}-${parts[1]}-${parts[0]}`;
+    }
+    return dateStr;
+  }
 
   navigateToAdd(){ this.router.navigate(['/admin/inventory/new']); }
   navigateToEdit(id:string){ this.router.navigate([`/admin/inventory/${id}/edit`]); }

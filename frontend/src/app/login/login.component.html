@@ -21,23 +21,51 @@
       </div>
     </div>
 
-    <form (ngSubmit)="onLogin()" class="login-form" aria-label="login form">
+    <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" class="login-form" aria-label="login form">
       <div class="field">
         <label for="username">Username</label>
-        <input id="username" type="text" [(ngModel)]="username" name="username" required autocomplete="username" />
+        <input 
+          id="username" 
+          type="text" 
+          [(ngModel)]="username" 
+          name="username" 
+          #usernameInput="ngModel"
+          required 
+          minlength="3"
+          maxlength="50"
+          autocomplete="username"
+          [class.invalid]="usernameInput.invalid && (usernameInput.dirty || usernameInput.touched)" />
+        <div *ngIf="usernameInput.invalid && (usernameInput.dirty || usernameInput.touched)" class="validation-error">
+          <span *ngIf="usernameInput.errors?.['required']">Username is required</span>
+          <span *ngIf="usernameInput.errors?.['minlength']">Username must be at least 3 characters long</span>
+          <span *ngIf="usernameInput.errors?.['maxlength']">Username must be at most 50 characters long</span>
+        </div>
       </div>
 
       <div class="field password-field">
         <label for="password">Password</label>
         <div class="input-with-icon">
-          <input id="password" [type]="passwordVisible ? 'text' : 'password'" [(ngModel)]="password" name="password" required autocomplete="current-password" />
+          <input 
+            id="password" 
+            [type]="passwordVisible ? 'text' : 'password'" 
+            [(ngModel)]="password" 
+            name="password" 
+            #passwordInput="ngModel"
+            required 
+            minlength="6"
+            autocomplete="current-password"
+            [class.invalid]="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched)" />
           <button type="button" class="eye-btn" *ngIf="passwordHasText()" (click)="togglePasswordVisibility()" aria-label="Toggle password visibility">
             <span class="eye" [class.open]="passwordVisible">&#128065;</span>
           </button>
         </div>
+        <div *ngIf="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched)" class="validation-error">
+          <span *ngIf="passwordInput.errors?.['required']">Password is required</span>
+          <span *ngIf="passwordInput.errors?.['minlength']">Password must be at least 6 characters long</span>
+        </div>
       </div>
 
-      <button type="submit" class="btn">Sign In</button>
+      <button type="submit" class="btn" [disabled]="loginForm.invalid">Sign In</button>
 
       <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
     </form>

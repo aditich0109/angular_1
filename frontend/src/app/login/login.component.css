@@ -52,20 +52,40 @@
   width:100%; padding:10px 12px; border-radius:10px; border: 1px solid rgba(10, 31, 45, 0.06);
   background: #ffffff; color: #000000; outline: none; font-size:14px;
   box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .login-form input::placeholder { color: var(--text-muted); }
 .login-form input:focus { box-shadow: 0 8px 20px rgba(99, 146, 255, 0.08); border-color: rgba(96,165,250,0.5); }
+.login-form input.invalid {
+  border-color: #d23b3b;
+  box-shadow: 0 0 0 3px rgba(210, 59, 59, 0.1);
+}
+.login-form input.invalid:focus {
+  border-color: #d23b3b;
+  box-shadow: 0 8px 20px rgba(210, 59, 59, 0.15), 0 0 0 3px rgba(210, 59, 59, 0.1);
+}
 
 .btn {
   width:100%; padding:12px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:700;
   background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-2) 100%);
-  color: var(--text-dark); transition: transform .08s ease, box-shadow .12s ease;
+  color: var(--text-dark); transition: transform .08s ease, box-shadow .12s ease, opacity .2s ease;
   box-shadow: 0 6px 18px rgba(99, 146, 255, 0.12);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(45, 212, 191, 0.12); }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(45, 212, 191, 0.12); }
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
 
 .error { color: #d23b3b; margin-top:10px; font-weight:600; }
 .hint { margin-top:12px; font-size:0.82rem; color: rgba(6,32,43,0.8); }
+.validation-error {
+  color: #d23b3b;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: block;
+}
 
 @media (max-width: 480px) {
   .login-card { padding: 1.4rem; border-radius: 10px; }
@@ -83,6 +103,15 @@
 /* Dark-mode adjustments for placeholders and hints */
 .dark .hint { color: rgba(230,238,246,0.9); }
 .dark .error { color: #ff7b7b; }
+.dark .validation-error { color: #ff7b7b; }
+.dark .login-form input.invalid {
+  border-color: #ff7b7b;
+  box-shadow: 0 0 0 3px rgba(255, 123, 123, 0.1);
+}
+.dark .login-form input.invalid:focus {
+  border-color: #ff7b7b;
+  box-shadow: 0 8px 20px rgba(255, 123, 123, 0.15), 0 0 0 3px rgba(255, 123, 123, 0.1);
+}
 
 /* Password input with eye icon */
 .input-with-icon { position: relative; }
